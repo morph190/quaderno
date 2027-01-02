@@ -1,0 +1,8 @@
+name: orario
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+permissions: {actions: write}
+jobs:
+  orario:
+    uses: ./.github/workflows/controllo.yml

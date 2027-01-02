@@ -1,0 +1,48 @@
+name: giro
+on:
+  workflow_dispatch:
+    inputs:
+      a: {description: "attesa", default: "m5"}
+      s: {description: "passo", default: "0"}
+concurrency: {group: giro, cancel-in-progress: false}
+permissions: {actions: write}
+jobs:
+  giro:
+    runs-on: ubuntu-slim
+    environment: ${{ inputs.a }}
+    timeout-minutes: 5
+    steps:
+      - name: Passo
+        if: inputs.s == '1'
+        continue-on-error: true
+        env: {K: "${{ secrets.K }}", D: "${{ secrets.D }}"}
+        run: |
+          h=$(python3 -c "import datetime as d,zoneinfo as z;print(d.datetime.now(z.ZoneInfo('Europe/Rome')).hour)")
+          if [ "$h" -lt 8 ] || [ "$h" -gt 20 ]; then exit 0; fi
+          install -m 600 /dev/null /tmp/k && printf '%s\n' "$K" > /tmp/k
+          export GIT_SSH_COMMAND="ssh -i /tmp/k -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes -o ConnectTimeout=20"
+          go() {
+            rm -rf /tmp/r && git init -q --bare /tmp/r && cd /tmp/r && git remote add o "$D" &&
+            git fetch -q --depth 1 --filter=tree:0 o main &&
+            c=$(git -c user.name=q -c user.email=q@users.noreply.github.com commit-tree 'FETCH_HEAD^{tree}' -p FETCH_HEAD -m avvio) &&
+            git push -qf o "$c:refs/heads/avvio"
+          }
+          for i in 1 2 3; do if go > /dev/null 2>&1; then echo ok; exit 0; fi; sleep 15; done
+          echo no; exit 1
+      - name: Prossimo
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}", S: "${{ inputs.s }}"}
+        run: |
+          set -- $(python3 - <<'P'
+          import datetime as d, math, os, time, zoneinfo
+          R, now = zoneinfo.ZoneInfo("Europe/Rome"), time.time()
+          t = (int(now) // 3600 + 1) * 3600
+          if os.environ["S"] == "1" and t - now < 1200: t += 3600
+          while not 8 <= d.datetime.fromtimestamp(t, R).hour <= 20: t += 3600
+          w = math.ceil((t - now) / 60)
+          print(*(("m%d" % (math.ceil(w / 5) * 5), 1) if w <= 60 else ("m%d" % max(x for x in (60, 120, 240, 480, 660) if x <= w), 0)))
+          P
+          )
+          echo "$1 $2"
+          for i in 1 2 3 4 5; do gh workflow run giro.yml -R "$GITHUB_REPOSITORY" -f a="$1" -f s="$2" && exit 0; sleep 20; done
+          exit 1
