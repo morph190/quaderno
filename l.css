@@ -1,0 +1,21 @@
+@font-face{font-family:Plex;src:url(f1.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Plex;src:url(f2.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(f3.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Plex;src:url(f4.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+:root{--bg:#F4F3EE;--card:#FFF;--ink:#23231F;--dim:#626259;--line:#DEDDD6;--line2:#8F8E84;--acc:#1B707B;--acc2:#15585F;--tint:#E9F3F3;--on:#FFF;--warn:#8A4B08;--warnbg:#FBF1E2;--bad:#A12C2C}
+@media (prefers-color-scheme:dark){:root{--bg:#191A18;--card:#222320;--ink:#ECEBE4;--dim:#ABA99E;--line:#373832;--line2:#7B7A70;--acc:#6FC3CC;--acc2:#93D6DD;--tint:#1F3336;--on:#10201F;--warn:#F0B56B;--warnbg:#33281A;--bad:#F09A93}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Plex,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1.25rem}
+#lock[hidden]{display:none}
+#f{width:100%;max-width:320px;display:grid;gap:.5rem}
+#f h1{font-size:20px;font-weight:600;margin:0 0 .75rem}
+#f label{font-size:14px;color:var(--dim)}
+#f input,#f button{min-height:44px;border-radius:6px;padding:0 .75rem}
+#f input{border:1px solid var(--line2);background:var(--card)}
+#f button{border:0;background:var(--acc);color:var(--on);font-weight:500;cursor:pointer;margin-top:.25rem}
+#f button:hover{background:var(--acc2)}
+#m{min-height:1.5em;margin:0;font-size:14px;color:var(--bad)}
